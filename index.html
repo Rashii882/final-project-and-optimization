@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Portfolio — Final Project: Responsive, optimized web app with dynamic projects, lazy loading, and cross-browser compatibility." />
+  <title>Rashi Sharma — Portfolio</title>
+
+  <!-- Minimal critical CSS inlined could be added for extra optimization; here we link the stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Rashi<span>•</span>Portfolio</h1>
+      <nav aria-label="Main navigation">
+        <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mainNav">☰</button>
+        <ul id="mainNav" class="nav-list">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2>Final Project & Optimization</h2>
+          <p class="lead">A complete web app demonstrating performance optimization, responsiveness, and cross-browser compatibility. Built with HTML, CSS, and JavaScript.</p>
+          <div class="cta">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Hire / Contact</a>
+          </div>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <!-- Use responsive image with srcset; images should be in an "images/" folder -->
+          <img src="images/hero-small.jpg"
+               srcset="images/hero-small.jpg 480w, images/hero-medium.jpg 900w, images/hero-large.jpg 1400w"
+               sizes="(max-width:600px) 90vw, (max-width:1200px) 45vw, 600px"
+               alt=""
+               loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects container">
+      <header class="section-head">
+        <h3>Projects</h3>
+        <p>Filter and open projects to see details. Projects are rendered dynamically for performance.</p>
+      </header>
+
+      <div class="controls">
+        <label for="filter">Filter:</label>
+        <select id="filter" aria-label="Filter projects">
+          <option value="all">All</option>
+          <option value="web">Web Apps</option>
+          <option value="ui">UI/Design</option>
+          <option value="js">JavaScript</option>
+        </select>
+        <input id="search" type="search" placeholder="Search projects..." aria-label="Search projects" />
+      </div>
+
+      <div id="projectsGrid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="about" class="about container">
+      <h3>About</h3>
+      <p>I'm Rashi — I built this capstone project to demonstrate responsive UI, lazy loading, reduced HTTP requests, and cross-browser compatibility. The app uses accessible markup, optimized images, and a tiny service worker to cache static assets.</p>
+    </section>
+
+    <section id="contact" class="contact container">
+      <h3>Contact</h3>
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input id="name" name="name" required />
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" required />
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Send</button>
+        </div>
+        <p id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Rashi Sharma — Built with care • Performance-minded</p>
+    </div>
+  </footer>
+
+  <!-- Project detail template (hidden) -->
+  <template id="projectTemplate">
+    <article class="card project-card">
+      <figure>
+        <img alt="" data-src="" class="lazy" />
+        <figcaption class="project-meta">
+          <h4 class="project-title"></h4>
+          <p class="project-tags"></p>
+        </figcaption>
+      </figure>
+      <div class="card-body">
+        <p class="project-desc"></p>
+        <div class="card-actions">
+          <button class="btn btn-small view-btn">View</button>
+          <a class="btn btn-small btn-link" target="_blank" rel="noopener">Live</a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <!-- Main script: deferred for performance -->
+  <script src="script.js" defer></script>
+</body>
+</html>
